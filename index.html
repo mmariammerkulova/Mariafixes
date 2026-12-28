@@ -21,6 +21,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .hd.case,.hero.case,.mf[data-tone="case"] .hd{background:var(--casebg);color:var(--ink)}
 .hd a,.hd button,.hero a{color:inherit}.hd nav a:hover{color:inherit;text-decoration:underline !important;text-decoration-thickness:2px !important;text-underline-offset:6px}
 .hd a:focus-visible,.hd button:focus-visible,.hero a:focus-visible,.foot a:focus-visible,.plate:focus-visible{outline-color:currentColor}
+/* on a phone the hands come straight after the headline, before the paragraph */
+@media (max-width:760px){.hero.home{display:flex;flex-direction:column;margin-bottom:88px !important}.hero.home>.in{display:contents !important}.hero.home .hh{order:1;padding:20px 24px 0}.hero.home .hc{order:2;padding:20px 0 12px !important}.hero.home .hx{order:3;padding:0 24px 8px}}
 .hd nav{margin-left:auto}@media (max-width:760px){.hd nav{order:3;flex-basis:100%;margin:0 !important}}
 .h2{margin:0;font-size:clamp(26px,2.7vw,36px);line-height:1.15;letter-spacing:-.025em;font-weight:600;text-wrap:balance}
 .btn{display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;padding:6px 24px;background:var(--btn);color:var(--btnink) !important;text-decoration:none;font-size:17px;font-weight:500;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .15s,color .15s}
@@ -61,14 +63,14 @@ Marketing Fix</a>
 
 <!-- Marketing Fix, by Maria Merkulova -->
 <main data-page="top">
-<section class="hero" style="overflow: hidden; margin-bottom: 120px"><div class="in" style="padding-top: 56px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 32px">
-<h1 tabindex="-1" style="margin: 0; max-width: 17em; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance">If you did not have the hands for your marketing, now you have found a pair.</h1>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 64px">
+<section class="hero home" style="overflow: hidden; margin-bottom: 120px"><div class="in" style="padding-top: 56px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 32px">
+<h1 tabindex="-1" class="hh" style="margin: 0; max-width: 17em; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance">If you did not have the hands for your marketing, now you have found a pair.</h1>
+<div class="hx" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 64px">
 <p style="flex: 1 1 480px; min-width: 0; margin: 0; max-width: 34em; font-size: 18px; line-height: 1.6; text-wrap: pretty">I am Maria Merkulova, a fractional marketing engineer and brand strategist. Whether your business is <span class="say" data-say="0">about to be sold</span>, <span class="say" data-say="1">about to grow</span>, <span class="say" data-say="2">looking for a new audience</span>, or <span class="say" data-say="3">still recovering from the last time it grew</span>, I look at its marketing, fix what is broken and keep the brand consistent.</p>
 <a href="#contact" class="btn">Tell me what is broken</a>
 </div>
 </div>
-<div style="display: flex; justify-content: center; overflow: hidden; padding-bottom: 40px">
+<div class="hc" style="display: flex; justify-content: center; overflow: hidden; padding-bottom: 40px">
 <canvas id="hands" width="2052" height="672" role="img" aria-label="Two hands made of small tiles, almost touching as in The Creation of Adam by Michelangelo, with one loose tile between the fingertips" style="flex: none; width: max(100%, 700px); aspect-ratio: 2052 / 672; display: block; touch-action: pan-y"></canvas>
 </div>
 </section>
