@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marketing Fix, by Maria Merkulova</title>
-<meta name="description" content="I am Maria Merkulova, a fractional marketing engineer and brand strategist. Whether your business is about to be sold, about to grow, or still recovering from the last time it grew, I look at its marketing, fix what is broken and keep the brand consistent.">
+<meta name="description" content="I am Maria Merkulova, a fractional marketing engineer and brand strategist. Whether your business is about to be sold, about to grow, looking for a new audience, or still recovering from the last time it grew, I look at its marketing, fix what is broken and keep the brand consistent.">
 <meta property="og:title" content="Marketing Fix">
 <meta property="og:description" content="If you did not have the hands for your marketing, now you have found a pair.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -45 350 360'%3E%3Cpath d='M0 0H96L288 300H192ZM96 300H0L88 162.5L136 237.5Z' fill='%232E161C'/%3E%3Cpath d='M214 -26H310L222 111.5L174 36.5Z' fill='%236B1820'/%3E%3C/svg%3E">
@@ -64,7 +64,7 @@ Marketing Fix</a>
 <section class="hero" style="overflow: hidden; margin-bottom: 120px"><div class="in" style="padding-top: 56px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 32px">
 <h1 tabindex="-1" style="margin: 0; max-width: 17em; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance">If you did not have the hands for your marketing, now you have found a pair.</h1>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 64px">
-<p style="flex: 1 1 480px; min-width: 0; margin: 0; max-width: 34em; font-size: 18px; line-height: 1.6; text-wrap: pretty">I am Maria Merkulova, a fractional marketing engineer and brand strategist. Whether your business is <span class="say" data-say="0">about to be sold</span>, <span class="say" data-say="1">about to grow</span>, or <span class="say" data-say="2">still recovering from the last time it grew</span>, I look at its marketing, fix what is broken and keep the brand consistent.</p>
+<p style="flex: 1 1 480px; min-width: 0; margin: 0; max-width: 34em; font-size: 18px; line-height: 1.6; text-wrap: pretty">I am Maria Merkulova, a fractional marketing engineer and brand strategist. Whether your business is <span class="say" data-say="0">about to be sold</span>, <span class="say" data-say="1">about to grow</span>, <span class="say" data-say="2">looking for a new audience</span>, or <span class="say" data-say="3">still recovering from the last time it grew</span>, I look at its marketing, fix what is broken and keep the brand consistent.</p>
 <a href="#contact" class="btn">Tell me what is broken</a>
 </div>
 </div>
@@ -576,6 +576,7 @@ const HANDS = ".................................................................
 const THINGS = {
 key: "....#####..../..#########../.###########./.###########./#####...#####/####.....####/####.....####/####.....####/#####...#####/.###########./.###########./..#########../....#####..../.....###...../.....###...../.....###...../.....###...../.....###...../.....###...../.....###...../.....#######./.....#######./.....###...../.....###...../.....###...../.....########/.....########/.....########/.....###.....",
 up: "...............####/...............####/...............####/...............####/...............####/...............####/...............####/..........####.####/..........####.####/..........####.####/..........####.####/..........####.####/..........####.####/.....####.####.####/.....####.####.####/.....####.####.####/.....####.####.####/.....####.####.####/####.####.####.####/####.####.####.####/####.####.####.####/####.####.####.####",
+arrow: "..........#....../..........##...../..........###..../..........####.../##############.../###############../################./#################/################./###############../##############.../..........####.../..........###..../..........##...../..........#......",
 broom: ".......###......./.......###......./.......###......./.......###......./.......###......./.......###......./.......###......./.......###......./.......###......./.......###......./.......###......./.......###......./.......###......./.......###......./...###########.../...###########.../................./...###########.../...###########.../..#############../..###.##.##.###../..###.##.##.###../..###.##.##.####./.####.##.##.####./.####.##.###.###./.###.###.###.###./####.###.###.####/####.###.###.####"
 };
 const TITLES = {
@@ -607,7 +608,7 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch { return 
 let dark = false;
 
 // ---------- The two hands on the homepage: one tile per cell, the digit is its size ----------
-const C = 12, TOP = 5, MID = 82, TIP = 24, POOL = 200, NEAR = 1, APART = { key: 8, up: 11, broom: 10 };
+const C = 12, TOP = 5, MID = 82, TIP = 24, POOL = 200, NEAR = 1, APART = { key: 8, up: 11, arrow: 10, broom: 10 };
 const cx = (x) => x * C + C / 2, cy = (y) => (y + TOP) * C + C / 2;
 const shape = (k) => { const r = THINGS[k].split('/'), out = []; r.forEach((l, y) => { for (let x = 0; x < l.length; x++) if (l[x] === '#') out.push([cx(MID + x - (l.length - 1) / 2), cy(TIP + y - Math.floor(r.length / 2))]); }); return out; };
 const hands = {
@@ -621,7 +622,7 @@ const hands = {
     this.el.addEventListener('pointermove', (e) => { if (calm.matches) return; const r = this.el.getBoundingClientRect(); this.m = [(e.clientX - r.left) / r.width * 2052, (e.clientY - r.top) / r.height * 672]; this.wake(); });
     this.el.addEventListener('pointerleave', () => { this.m = null; if (!calm.matches) this.wake(); });
   },
-  // puts a key, rising steps or a broom between the hands; without a name the fingertips come back together
+  // puts a key, rising steps, an arrow or a broom between the hands; without a name the fingertips come back together
   aim(name) {
     const t = name ? shape(name) : null, gap = t ? APART[name] : NEAR; let i = 0;
     this.tiles.forEach((p) => {
@@ -706,10 +707,10 @@ function setTheme(d) {
 }
 $('#flip').addEventListener('click', () => { setTheme(!dark); store.set('theme', dark ? 'dark' : 'light'); });
 
-// ---------- The hands show the key, the steps and the broom in turn, while the matching words light up ----------
-const STORY = ['key', 'up', 'broom']; let turn = -1, hold = false, timer;
+// ---------- The hands show the key, the steps, the arrow and the broom in turn, while the matching words light up ----------
+const STORY = ['key', 'up', 'arrow', 'broom']; let turn = -1, hold = false, timer;
 function tell(n) { turn = n; $$('.say').forEach((s, i) => { s.dataset.on = String(i === n); }); hands.aim(n < 0 ? null : STORY[n]); }
-const next = () => tell(turn === 2 ? -1 : turn + 1);
+const next = () => tell(turn === 3 ? -1 : turn + 1);
 function tour() {
   clearTimeout(timer); if (calm.matches) return; // visitors who ask for less motion can still tap the hands
   timer = setTimeout(() => {
